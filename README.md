@@ -1,5 +1,7 @@
 # Certified Weight-Space Programming in Hardware-Native E2M1 (NVFP4)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25392967.svg)](https://doi.org/10.5281/zenodo.25392967) · **Zenodo (PDF + archive):** [10.5281/zenodo.25392967](https://zenodo.org/records/25392967) (Concept DOI: [10.5281/zenodo.25392966](https://doi.org/10.5281/zenodo.25392966)) · **Writeup:** [kevencrick.com/p/certified-iwsp-e2m1-lean4/](https://kevencrick.com/p/certified-iwsp-e2m1-lean4/)
+
 Lean 4 proofs (Lean 4.37.0, core library `Init` only, no package dependencies) for two fixed transformer parameter tables whose coefficients all lie in the scalar E2M1 alphabet {0, ±0.5, ±1, ±1.5, ±2, ±3, ±4, ±6}. One table recognizes the Dyck-1 language and the other adds binary numbers. Both work at every positive input length. The development also proves matching lower bounds on the architecture under explicitly stated model classes.
 
 **Author:** Keven Crick (ORCID 0009-0005-1705-5205).
