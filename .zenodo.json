@@ -1,0 +1,25 @@
+{
+  "title": "Certified Weight-Space Programming in Hardware-Native E2M1 (NVFP4)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. Pure-core Lean 4.37.0 formalization (Init only, zero Mathlib, zero sorry, zero native_decide; 8 library modules, 941 lines, 57 theorems, 34 audited public declarations) for two fixed transformer parameter tables whose coefficients lie in the scalar E2M1 alphabet {0, +/-0.5, +/-1, +/-1.5, +/-2, +/-3, +/-4, +/-6}. A two-layer, one-head, width-2 network (38 slots, 15 nonzero, no biases, NoPE) recognizes Dyck-1 exactly at every positive length in integer numerator/denominator form (the real-valued ReLU-homogeneity identification is unformalized); a one-layer, one-head rightmost hard-attention network with residual width 2 and one ReLU (30 slots, 16 nonzero, NoPE) adds two L-bit binary numbers for every L and is invariant under any operation-by-operation rounding fixing {0, +/-1, +/-2, +/-3}. Matching lower bounds are proved in two distinct model classes: a one-layer Dyck-1 obstruction for final-token readout with permutation-invariant pooling (softmax, CAHA, linear; tie-breaking hard-attention variants L-UHA/R-UHA are not covered); D >= 1 and H >= 1 for any positionwise stack computing the final carry; and d_model >= 2 and d_ff >= 1 jointly for one layer with one rightmost hard head and NoPE token-only embeddings over any linearly ordered commutative ring. Lean does not model floating-point execution of the Dyck-1 circuit (dyck_nondyadic shows the layer-1 mean of '(()' is 1/3; eager P@V binary32 failure from length 6 vs. post-divided exactness is reported strictly as a numerical observation); a separate division-free streaming scan is proved in Lean to match the exact decision up to 2^24 tokens. Dual-ISA x86_64 and aarch64 builds pass with 0 warnings, identical standard axioms {propext, Classical.choice, Quot.sound}, leanchecker --fresh exit 0, 33/33 false-statement rejections, 16/16 false-definition rejections, and 77/77 automated mutation kills (0 survivors, 0 vacuity triggers). Public GitHub repositories PilferedParrot/certwsp and Aditi0522/Cinder use weight-space programming for different objectives; this work is independent of both. No prior Lean 4 formalization of exact E2M1 transformer circuits for Dyck-1 recognition or binary addition was found in dated searches of GitHub and Palomar (December 18, 2026); absence of a hit does not establish global priority.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "weight-space programming",
+    "E2M1",
+    "NVFP4",
+    "Dyck-1",
+    "binary addition",
+    "transformer lower bounds",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

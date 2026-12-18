@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or Lean 4 formalization, please cite it as below."
+type: software
+title: "Certified Weight-Space Programming in Hardware-Native E2M1 (NVFP4)"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: Apache-2.0
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "weight-space programming"
+  - "E2M1"
+  - "NVFP4"
+  - "Dyck-1"
+  - "binary addition"
+  - "transformer lower bounds"
+  - "Lean 4"
+  - "formal verification"

@@ -1,0 +1,49 @@
+\begin{thebibliography}{1}
+
+\bibitem{bhattamishra2020}
+Satwik Bhattamishra, Kabir Ahuja, and Navin Goyal.
+\newblock On the ability and limitations of transformers to recognize formal
+  languages.
+\newblock arXiv:2009.11264, \url{https://arxiv.org/abs/2009.11264}, September
+  2020.
+
+\bibitem{rouhani2023mx}
+Bita Darvish~Rouhani, Ritchie Zhao, Ankit More, Mathew Hall, Alireza
+  Khodamoradi, et~al.
+\newblock Microscaling data formats for deep learning.
+\newblock arXiv:2310.10537, \url{https://arxiv.org/abs/2310.10537}, October
+  2023.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
+  Science, pages 625--635. Springer, 2021.
+
+\bibitem{ieee754}
+{IEEE Computer Society}.
+\newblock {IEEE} standard for floating-point arithmetic ({IEEE} std 754-2019).
+\newblock IEEE, \url{https://doi.org/10.1109/IEEESTD.2019.8766229}, 2019.
+
+\bibitem{mehta2026wsp}
+Yash Mehta, Chandan Singh, Weijia Xu, Richard~J. Antonello, Adeen Flinker,
+  et~al.
+\newblock Interpretable weight-space programming builds transparent
+  transformers and brain encoding models.
+\newblock arXiv:2611.18114, \url{https://arxiv.org/abs/2611.18114}, November
+  2026.
+
+\bibitem{wang2026algebra}
+Yong Wang, Zhiyan Wang, and Hexiao Kang.
+\newblock An algebra of transformers.
+\newblock arXiv:2610.36795, \url{https://arxiv.org/abs/2610.36795}, October
+  2026.
+
+\bibitem{yang2025cookbook}
+Andy Yang, Christopher Watson, Anton Xue, Satwik Bhattamishra, Jose Llarena,
+  et~al.
+\newblock The transformer cookbook.
+\newblock arXiv:2510.00368, \url{https://arxiv.org/abs/2510.00368}, October
+  2025.
+
+\end{thebibliography}

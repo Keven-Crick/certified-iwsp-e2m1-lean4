@@ -1,0 +1,8 @@
+name = "CertifiedIWSP"
+version = "1.0.0"
+defaultTargets = ["CertifiedIWSP"]
+
+[[lean_lib]]
+name = "CertifiedIWSP"
+globs = ["CertifiedIWSP.Model", "CertifiedIWSP.Dyck", "CertifiedIWSP.Addition", "CertifiedIWSP.Bounds", "CertifiedIWSP.Tight", "CertifiedIWSP.Precision", "CertifiedIWSP.Scan", "CertifiedIWSP.Solution"]
+

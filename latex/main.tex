@@ -1,0 +1,187 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.80in,top=0.78in,bottom=0.80in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Certified Weight-Space Programming in Hardware-Native E2M1 (NVFP4)},
+  pdfauthor={Keven Crick},
+  pdfsubject={Weight-Space Programming, E2M1, NVFP4, Dyck-1, Binary Addition, Transformer Lower Bounds, Lean 4}
+]{hyperref}
+\emergencystretch=2.4em
+
+% Cohesive colorblind-safe palette
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 1pt}{3.5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{6.5pt plus 1.5pt minus 1pt}{2.5pt plus 1pt}
+
+% Captions
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=4.5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Certified Weight-Space Programming in Hardware-Native E2M1 (NVFP4)}}
+\fancyhead[R]{\footnotesize\color{SlateText}v1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Callout box
+\newtcolorbox{scopebox}[1]{
+  colback=TintBlue,
+  colframe=NavyAccent!70,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+% Title block
+\thispagestyle{plain}
+\begin{center}
+  {\Large\bfseries\color{NavyAccent} Certified Weight-Space Programming in\\[3pt]
+  Hardware-Native E2M1 (NVFP4)}\\[9pt]
+  {\large\bfseries Keven Crick}\\[3pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+\end{center}
+\vspace{3pt}
+
+\begin{abstract}
+\noindent
+This paper presents pure-core \texttt{Lean~4.37.0} proofs (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}; $8$ library modules, $941$ lines, $57$ theorems, $34$ audited public declarations) for two fixed transformer parameter tables whose coefficients lie entirely in the scalar \texttt{E2M1} alphabet $\{0, \pm 0.5, \pm 1, \pm 1.5, \pm 2, \pm 3, \pm 4, \pm 6\}$, without positional encodings (\texttt{NoPE}), layer normalization, or learned scale factors. (1)~A two-layer, one-head, residual-width-$2$ network ($38$ slots, $15$ nonzero $\pm 1$ entries, zero biases) recognizes \texttt{Dyck-1} at every positive length in exact integer numerator/denominator form (the real-valued ReLU-homogeneity identification is disclosed as unformalized), matched by a one-layer obstruction (\texttt{dyck1\_depth\_lower\_bound}) for final-token readout with permutation-invariant pooling (softmax, CAHA, linear; tie-breaking hard-attention variants \texttt{L-UHA}/\texttt{R-UHA} are not covered). (2)~A one-layer, one-head strict-causal rightmost hard-attention network ($30$ slots, $16$ nonzero, width $2$, one ReLU, with \texttt{BOS}) adds two $L$-bit binary integers at every $L \ge 1$, stays invariant under any operation-by-operation rounding fixing $\{0, \pm 1, \pm 2, \pm 3\}$, and attains matching lower bounds across two explicitly stated model classes: $D \ge 1, H \ge 1$ for arbitrary positionwise stacks, and $d_{\mathrm{model}} \ge 2, d_{\mathrm{ff}} \ge 1$ jointly for one-layer rightmost hard-attention with \texttt{NoPE} token-only embeddings over any linearly ordered commutative ring. Lean does not model floating-point execution of the \texttt{Dyck-1} circuit: \texttt{dyck\_nondyadic} certifies that the layer-$1$ mean of \texttt{(()} is $1/3$, while eager \texttt{P@V} binary32 failure from length~$6$ versus post-divided online-softmax exactness is reported strictly as a numerical observation; a separate division-free streaming scan is proved in Lean to match the exact decision through $2^{24}$ tokens. All $34$ declarations pass \texttt{lake build} ($0$ warnings) and \texttt{leanchecker -{}-fresh} identically on \texttt{x86\_64} and \texttt{aarch64} using strictly standard axioms, with $33/33$ false-statement, $16/16$ false-definition, and $77/77$ automated mutation kills ($0$ survivors, $0$ vacuity triggers).
+\end{abstract}
+
+\begin{scopebox}{Scope Disclosures, Related Work, and Search Scope}
+\small
+\textbf{Related Work:} Weight-space programming and formal-language / algorithmic transformer constructions appear in~\cite{mehta2026wsp,bhattamishra2020,yang2025cookbook,wang2026algebra}, and \texttt{E2M1} in~\cite{rouhani2023mx}. Public GitHub repositories \nolinkurl{PilferedParrot/certwsp} (2026-11-30; Lean~4 specs and IBP/CROWN/MILP verification benchmarks) and \nolinkurl{Aditi0522/Cinder} (2026-11-21; weight-space modifications for Lean proving) also use the term weight-space programming for different objectives; this work is independent of both. \textbf{Search Scope:} No prior Lean~4 formalization of exact \texttt{E2M1} transformer circuits for \texttt{Dyck-1} recognition or binary addition was found in dated searches of GitHub and Palomar (December~18, 2026); absence of a hit does not establish global priority. \\
+\textbf{Explicit Boundaries:} (1)~\texttt{E2M1} denotes the scalar payload alphabet only; NVFP4/MX block scales and GPU/attention kernels are not modeled. (2)~Lean contains no IEEE~754 binary32~\cite{ieee754} model for \texttt{Dyck-1}; eager vs.\ post-divided binary32 behaviour is a numerical observation only. (3)~\texttt{L-UHA}/\texttt{R-UHA} tie-breaking hard attention is not covered by the \texttt{Dyck-1} depth bound. (4)~The adder lower bounds hold across \emph{two} model classes over any linearly ordered commutative ring (\texttt{Lean.Grind.OrderedRing}), not simultaneously in one class and without constructing $\mathbb{R}$ in \texttt{Init}. (5)~The adder uses hard attention, not softmax.
+\end{scopebox}
+
+\section{The Two Fixed \texorpdfstring{\texttt{E2M1}}{E2M1} Parameter Tables}
+\label{sec:circuits}
+
+Table~\ref{tab:circuits} summarizes the two parameter tables formalized in namespace \texttt{CertifiedIWSP} (\nolinkurl{CertifiedIWSP/Model.lean} through \nolinkurl{Solution.lean}, $8$ modules, $941$ lines, $57$ theorems, $84$ definitions). Lean certifies the signed integer codes obtained by doubling each \texttt{E2M1} weight and verifies that halving recovers every coefficient exactly (\texttt{tables}); \texttt{weights.jsonl} ships both tables as doubled codes and \texttt{Weights.lean} regenerates them directly from the definitions.
+
+\begin{table}[htbp]
+\centering
+\caption{Architecture and scalar \texttt{E2M1} parameter counts of the two certified circuits (neither uses positional encodings, layer normalization, or learned scale factors).}
+\label{tab:circuits}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lXrrrrrr@{}}
+\toprule
+\textbf{Circuit} & \textbf{Attention Mechanism} & \textbf{$D$} & \textbf{$H$} & \textbf{$d_{\mathrm{model}}$} & \textbf{ReLU} & \textbf{Slots} & \textbf{Nonzero} \\
+\midrule
+\texttt{Dyck-1} & Inclusive causal uniform (zero $Q, K$ rows) & $2$ & $1$ & $2$ & $3, 1$ & $38$ & $15$ (all $\pm 1$, no bias) \\
+\rowcolor{RowShade}
+Binary Adder & Strict causal, rightmost hard, with \texttt{BOS} & $1$ & $1$ & $2$ & $1$ & $30$ & $16$ ($\{-2,\dots,2\}$, \texttt{E2M1} bias) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{\texorpdfstring{\texttt{Dyck-1}}{Dyck-1} Recognizer, Depth Obstruction, and \texorpdfstring{\texttt{binary32}}{binary32} Boundary}
+\label{sec:dyck}
+
+\begin{theorem}[\texttt{Dyck-1} Exactness, Depth Obstruction, and Division-Free Scan]
+\label{thm:dyck}
+In \texttt{Dyck.lean}, \texttt{Bounds.lean}, \texttt{Precision.lean}, and \texttt{Scan.lean}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Uniform Attention \& Exactness:} \texttt{flat\_logits}, \texttt{unit\_mass}, \texttt{uniform\_row}, and \texttt{normalized\_mass} show that for any score transform $g$ with $g(0)=1$ and any inverse temperature over any linearly ordered field, every attention weight equals $1/n$. \texttt{dyck\_exact} certifies that for every nonempty word $w$, the circuit's exact integer numerator/denominator score has positive denominator, nonnegative numerator, and numerator $0$ iff $w \in \texttt{Dyck-1}$ (identifying this cleared-denominator form with a rational forward pass uses positive homogeneity of the bias-free ReLU layers, documented in \texttt{Model.lean} and not formalized as a separate theorem).
+  \item \textbf{One-Layer Obstruction (\texttt{dyck1\_depth\_lower\_bound}):} $\neg \texttt{Shallow Dyck}$ holds for permutation-invariant pooling (softmax, CAHA, linear) with final-token readout and arbitrary postprocessor, embedding, and head count (\texttt{sum\_heads\_impossible}, \texttt{interior\_collision}). Tie-breaking hard-attention variants (\texttt{L-UHA}/\texttt{R-UHA}) are \textbf{not} covered; \texttt{unrestricted\_tie} shows that an ordered-prefix tie policy collapses \texttt{Dyck-1} to one selection.
+  \item \textbf{Nondyadic Mean \& Division-Free Scan:} \texttt{dyck\_nondyadic} proves that the layer-$1$ mean of \texttt{(()} equals $1/3$, which has no finite binary expansion. Separately, \texttt{exact\_integers}, \texttt{balance\_bound}, \texttt{scan\_spec}, and \texttt{scan\_decision} prove that a division-free streaming scan under any rounding fixing representable integers produces the exact accept/reject decision for every length up to $2^{24}$ tokens.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Numerical \texttt{binary32} Observation Outside Lean]
+In sequential IEEE~754 \texttt{binary32}~\cite{ieee754} evaluation (exhaustive over all words up to length~$14$, outside Lean), \emph{post-divided} (online-softmax) attention preserves the accept/reject decision because a single final division preserves sign and zero, whereas \emph{eager} \texttt{P@V} attention fails from length~$6$ (rejecting the valid \texttt{Dyck-1} word \texttt{((()))}).
+\end{remark}
+
+\section{Binary Adder, All-Length Rounding Invariance, and Two-Class Tightness}
+\label{sec:adder}
+
+\begin{theorem}[All-Length Binary Addition, Rounding Invariance, and Matching Lower Bounds]
+\label{thm:adder}
+In \texttt{Addition.lean}, \texttt{Bounds.lean}, \texttt{Tight.lean}, and \texttt{Precision.lean}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Exactness \& Rounding Invariance:} Using strict causal rightmost hard attention with \texttt{BOS} (\texttt{rightmost\_max}, \texttt{carry\_exact}), \texttt{adder\_exact} certifies that for every $L \ge 1$ and all $A, B < 2^L$, the $L+1$ output bits decode to $A + B$. By \texttt{bounded\_trace} and \texttt{trace\_binary32}, every intermediate value lies in $\{0, \pm 1, \pm 2, \pm 3\}$; \texttt{rounded\_pair} and \texttt{rounded\_exact} establish that any operation-by-operation rounding fixing those seven integers (with exact comparisons and rightmost tie selection) preserves every output bit at all lengths.
+  \item \textbf{Matching Lower Bounds Across Two Model Classes:}
+    \begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+      \item \emph{Positionwise Stack Class (\texttt{depth\_heads\_lower\_bound}):} Any stack of positionwise blocks (arbitrary types, position-dependent embeddings, arbitrary residual updates, $H$ history channels) deciding the final carry at the zero pad requires $D \ge 1$ and $H \ge 1$ (attained by \texttt{stack\_upper}).
+      \item \emph{One-Layer Hard-Head \texttt{NoPE} Class (\texttt{d\_model\_lower\_bound}, \texttt{d\_ff\_lower\_bound}, \texttt{joint\_lower}):} Over any linearly ordered commutative ring (\texttt{Lean.Grind.OrderedRing}, e.g., $\mathbb{Z}$ or $\mathbb{Q}$), one layer with one strict-causal rightmost hard head, \texttt{BOS}, \texttt{NoPE} token-only embeddings, affine-key score, and additive residual with threshold readout requires $d_{\mathrm{model}} \ge 2$ and $d_{\mathrm{ff}} \ge 1$ jointly via \texttt{six\_witnesses} (attained by \texttt{joint\_upper} over $\mathbb{Z}$).
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\section{Dual-ISA Verification and Zero-Survivor Anti-Vacuity Audit}
+\label{sec:verify}
+
+All unmodified sources were checked under official \texttt{Lean~4.37.0}~\cite{moura2021lean4} (commit \texttt{8ace68f1\ldots}) on both \texttt{x86\_64} and \texttt{aarch64} (Table~\ref{tab:verify}). Running \texttt{python3 -IB repro/verify\_all.py} checks exact SHA-256 digests of all $10$ Lean files, static token hygiene, and $3/3$ mandatory failing negative controls; passing \texttt{-{}-lake <path>} executes the live build, \texttt{Audit.lean}, \texttt{Weights.lean}, and \texttt{leanchecker -{}-fresh}.
+
+\begin{table}[htbp]
+\centering
+\caption{Dual-ISA \texttt{Lean~4.37.0} verification and specification-mutation audit for \texttt{CertifiedIWSP} ($0$ survivors, $0$ vacuity triggers).}
+\label{tab:verify}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lrrX@{}}
+\toprule
+\textbf{Verification Layer} & \textbf{Scope} & \textbf{Result} & \textbf{Details} \\
+\midrule
+\texttt{lake build} + \texttt{leanchecker} & $8$ lib mods, $941$\,L & \texttt{PASS} ($0$/$0$) & Identical on \texttt{x86\_64} \& \texttt{aarch64}; $34/34$ verbatim statements, std.\ axioms only \\
+\rowcolor{RowShade}
+False statement variants & $33$ variants & $33/33$ killed & Deliberately false versions of theorem statements \\
+False definition variants & $16$ variants & $16/16$ killed & Includes dropping permutation invariance in the \texttt{Dyck-1} depth bound \\
+\rowcolor{RowShade}
+Automated mutation sweep & $77$ mutants & $77/77$ killed & Inequality flips, hypothesis drops, trivialized def; $0$ survivors, $0$ vacuity triggers \\
+Parameter table check & \texttt{weights.jsonl} & Exact match & Regenerated from Lean definitions via \texttt{Weights.lean} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+We have formalized and dual-ISA kernel-verified in pure-core \texttt{Lean~4.37.0} (\texttt{Init} only) two all-length scalar-\texttt{E2M1} transformer parameter tables for \texttt{Dyck-1} recognition and binary addition, their matching lower bounds across two explicitly stated model classes, rounding invariance for addition, and a division-free \texttt{Dyck-1} scan through $2^{24}$ tokens, with zero surviving specification mutants and every floating-point and model-class boundary stated explicitly.
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

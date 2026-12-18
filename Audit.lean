@@ -1,0 +1,36 @@
+module
+import CertifiedIWSP.Solution
+#print axioms CertifiedIWSP.tables
+#print axioms CertifiedIWSP.flat_logits
+#print axioms CertifiedIWSP.unit_mass
+#print axioms CertifiedIWSP.uniform_row
+#print axioms CertifiedIWSP.normalized_mass
+#print axioms CertifiedIWSP.first_formula
+#print axioms CertifiedIWSP.sum_formula
+#print axioms CertifiedIWSP.dyck_exact
+#print axioms CertifiedIWSP.rightmost_max
+#print axioms CertifiedIWSP.carry_exact
+#print axioms CertifiedIWSP.adder_bit
+#print axioms CertifiedIWSP.bounded_trace
+#print axioms CertifiedIWSP.add_columns
+#print axioms CertifiedIWSP.digits_spec
+#print axioms CertifiedIWSP.adder_exact
+#print axioms CertifiedIWSP.dyck1_depth_lower_bound
+#print axioms CertifiedIWSP.sum_heads_impossible
+#print axioms CertifiedIWSP.unrestricted_tie
+#print axioms CertifiedIWSP.depth_heads_lower_bound
+#print axioms CertifiedIWSP.six_witnesses
+#print axioms CertifiedIWSP.d_model_lower_bound
+#print axioms CertifiedIWSP.d_ff_lower_bound
+#print axioms CertifiedIWSP.joint_lower
+#print axioms CertifiedIWSP.joint_upper
+#print axioms CertifiedIWSP.stack_upper
+#print axioms CertifiedIWSP.dyck_nondyadic
+#print axioms CertifiedIWSP.trace_binary32
+#print axioms CertifiedIWSP.rounded_pair
+#print axioms CertifiedIWSP.rounded_exact
+#print axioms CertifiedIWSP.interior_collision
+#print axioms CertifiedIWSP.exact_integers
+#print axioms CertifiedIWSP.balance_bound
+#print axioms CertifiedIWSP.scan_spec
+#print axioms CertifiedIWSP.scan_decision
