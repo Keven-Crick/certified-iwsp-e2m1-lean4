@@ -1,4 +1,4 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
 \bibitem{bhattamishra2020}
 Satwik Bhattamishra, Kabir Ahuja, and Navin Goyal.
@@ -25,6 +25,19 @@ Leonardo de~Moura and Sebastian Ullrich.
 \newblock {IEEE} standard for floating-point arithmetic ({IEEE} std 754-2019).
 \newblock IEEE, \url{https://doi.org/10.1109/IEEESTD.2019.8766229}, 2019.
 
+\bibitem{jiang2026verif}
+Hongjian Jiang, Matthew Hague, Philipp R{\"u}mmer, and Anthony~Widjaja Lin.
+\newblock Synthesis and verification of transformer programs.
+\newblock arXiv:2602.16473v2, \url{https://arxiv.org/abs/2602.16473v2},
+  February 2026.
+
+\bibitem{lindner2023tracr}
+David Lindner, J{\'a}nos Kram{\'a}r, Sebastian Farquhar, Matthew Rahtz, Thomas
+  McGrath, and Vladimir Mikulik.
+\newblock Tracr: Compiled transformers as a laboratory for interpretability.
+\newblock arXiv:2301.05062, \url{https://arxiv.org/abs/2301.05062}, January
+  2023.
+
 \bibitem{mehta2026wsp}
 Yash Mehta, Chandan Singh, Weijia Xu, Richard~J. Antonello, Adeen Flinker,
   et~al.
@@ -33,11 +46,36 @@ Yash Mehta, Chandan Singh, Weijia Xu, Richard~J. Antonello, Adeen Flinker,
 \newblock arXiv:2611.18114, \url{https://arxiv.org/abs/2611.18114}, November
   2026.
 
+\bibitem{shaw2024alta}
+Peter Shaw, James Cohan, Jacob Eisenstein, Kenton Lee, Jonathan Berant, and
+  Kristina Toutanova.
+\newblock {ALTA}: Compiler-based analysis of transformers.
+\newblock arXiv:2410.18077v2, \url{https://arxiv.org/abs/2410.18077v2}, October
+  2024.
+
 \bibitem{wang2026algebra}
 Yong Wang, Zhiyan Wang, and Hexiao Kang.
 \newblock An algebra of transformers.
 \newblock arXiv:2610.36795, \url{https://arxiv.org/abs/2610.36795}, October
   2026.
+
+\bibitem{weiss2021rasp}
+Gail Weiss, Yoav Goldberg, and Eran Yahav.
+\newblock Thinking like transformers.
+\newblock arXiv:2106.06981, \url{https://arxiv.org/abs/2106.06981}, June 2021.
+
+\bibitem{yang2025kneedeep}
+Andy Yang, Micha{\"e}l Cadilhac, and David Chiang.
+\newblock Knee-deep in {C-RASP}: A transformer depth hierarchy.
+\newblock arXiv:2506.16055v3, \url{https://arxiv.org/abs/2506.16055v3}, June
+  2025.
+
+\bibitem{yang2024craspv2}
+Andy Yang and David Chiang.
+\newblock Counting like transformers: Compiling temporal counting logic into
+  softmax transformers.
+\newblock arXiv:2404.04393v2, \url{https://arxiv.org/abs/2404.04393v2}, April
+  2024.
 
 \bibitem{yang2025cookbook}
 Andy Yang, Christopher Watson, Anton Xue, Satwik Bhattamishra, Jose Llarena,
@@ -45,5 +83,11 @@ Andy Yang, Christopher Watson, Anton Xue, Satwik Bhattamishra, Jose Llarena,
 \newblock The transformer cookbook.
 \newblock arXiv:2510.00368, \url{https://arxiv.org/abs/2510.00368}, October
   2025.
+
+\bibitem{yao2021dyck}
+Shunyu Yao, Binghui Peng, Christos Papadimitriou, and Karthik Narasimhan.
+\newblock Self-attention networks can process bounded hierarchical languages.
+\newblock arXiv:2105.11115v3, \url{https://arxiv.org/abs/2105.11115v3}, May
+  2021.
 
 \end{thebibliography}

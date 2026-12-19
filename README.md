@@ -6,6 +6,7 @@ Lean 4 proofs (Lean 4.37.0, core library `Init` only, no package dependencies) f
 
 **Author:** Keven Crick (ORCID 0009-0005-1705-5205).
 **Acknowledged related work:** the public GitHub repositories `PilferedParrot/certwsp` (2026-11-30) and `Aditi0522/Cinder` (2026-11-21) also use the term weight-space programming. Going by their published descriptions, `certwsp` provides Lean 4 specifications, bound-propagation and MILP verification benchmarks, and certificate-survival experiments for weight-space-programmed networks. `Cinder` studies weight-space modifications aimed at Lean theorem-proving performance. Neither one states all-length proofs for fixed E2M1 parameter tables, and this development is independent of both.
+**Prior transformer constructions:** Transformer constructions for these tasks predate this work. RASP (Weiss et al., ICML 2021, arXiv:2106.06981) gives Dyck-1 programs compiling to 2 layers and 1 head (2L/1H), and Tracr (Lindner et al., NeurIPS 2023, arXiv:2301.05062) compiles RASP programs to weights. C-RASP (Yang & Chiang, NeurIPS 2024, arXiv:2404.04393v2; depth hierarchy for fixed-precision rounding transformers in Yang, Cadilhac & Chiang, arXiv:2506.16055v3) and ALTA (Shaw et al., arXiv:2410.18077v2) extend this, with ALTA constructing length-invariant addition and parity for Universal Transformers. Yao et al. (ACL 2021, arXiv:2105.11115v3) construct bounded-depth Dyck transformers, and Jiang et al. (arXiv:2602.16473v2) verify C-RASP programs with SMT-based model checking. Our contribution is restricted to fixed parameter tables whose entries lie in the E2M1 alphabet, exactness proofs at every length in pure-core Lean, and matching lower bounds in the stated model classes.
 **Search scope:** No prior Lean 4 formalization of exact E2M1 transformer circuits for Dyck-1 recognition or binary addition was found in dated searches of GitHub and Palomar (December 18, 2026); absence of a hit does not establish global priority.
 
 ## The two circuits
@@ -93,6 +94,13 @@ Apache-2.0 (see `LICENSE`).
 Keven Crick, *Certified Weight-Space Programming in Hardware-Native E2M1 (NVFP4)* (Lean 4 formalization), 2026.
 
 Related literature (DOI/arXiv only):
+- G. Weiss, Y. Goldberg and E. Yahav, *Thinking Like Transformers*, arXiv:2106.06981 (ICML 2021).
+- D. Lindner et al., *Tracr: Compiled Transformers as a Laboratory for Interpretability*, arXiv:2301.05062 (NeurIPS 2023).
+- A. Yang and D. Chiang, *Counting Like Transformers: Compiling Temporal Counting Logic Into Softmax Transformers*, arXiv:2404.04393v2 (NeurIPS 2024).
+- A. Yang, M. Cadilhac and D. Chiang, *Knee-Deep in C-RASP: A Transformer Depth Hierarchy*, arXiv:2506.16055v3.
+- P. Shaw et al., *ALTA: Compiler-Based Analysis of Transformers*, arXiv:2410.18077v2.
+- S. Yao, B. Peng, C. Papadimitriou and K. Narasimhan, *Self-Attention Networks Can Process Bounded Hierarchical Languages*, arXiv:2105.11115v3 (ACL 2021).
+- H. Jiang, M. Hague, P. Rümmer and A. W. Lin, *Synthesis and Verification of Transformer Programs*, arXiv:2602.16473v2.
 - Y. Mehta et al., *Interpretable weight-space programming builds transparent transformers and brain encoding models*, arXiv:2611.18114.
 - S. Bhattamishra, K. Ahuja and N. Goyal, *On the Ability and Limitations of Transformers to Recognize Formal Languages*, arXiv:2009.11264.
 - A. Yang et al., *The Transformer Cookbook*, arXiv:2510.00368 (§9.2.1).
